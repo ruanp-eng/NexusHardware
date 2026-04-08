@@ -1,0 +1,101 @@
+.wrapper {
+  padding: 64px 0 48px;
+}
+
+.title {
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,229,255,0.06) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(0, 229, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3), 0 0 16px rgba(0,229,255,0.06);
+}
+
+.card:hover::before { opacity: 1; }
+
+.active {
+  border-color: var(--accent-cyan) !important;
+  background: rgba(0, 229, 255, 0.06);
+  box-shadow: 0 0 20px rgba(0,229,255,0.1), inset 0 0 20px rgba(0,229,255,0.04);
+}
+
+.active::before { opacity: 1 !important; }
+
+.icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-secondary);
+  transition: color var(--transition), transform var(--transition);
+}
+
+.card:hover .icon,
+.active .icon {
+  color: var(--accent-cyan);
+  transform: scale(1.1);
+}
+
+.label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  transition: color var(--transition);
+  line-height: 1.2;
+}
+
+.card:hover .label,
+.active .label {
+  color: var(--text-primary);
+}
+
+.activeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+  position: absolute;
+  bottom: 8px;
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+  .card { padding: 14px 8px; }
+}
